@@ -18,10 +18,9 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): Response
     {
-        return Inertia::render('Profile/Edit', [
-            'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
-            'status' => session('status'),
-        ]);
+        $request->route()->setParameter('tab', 'profile');
+
+        return app(SettingsController::class)->index($request);
     }
 
     /**
