@@ -4,6 +4,7 @@ namespace Tests\Feature\Providers;
 
 use App\Models\RetailerProduct;
 use App\Services\Providers\Exceptions\ProviderException;
+use App\Services\Providers\ProviderRegistry;
 use App\Services\Providers\StructuredData\StructuredDataParser;
 use App\Services\Providers\StructuredData\StructuredDataProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -22,7 +23,7 @@ class StructuredDataProviderTest extends TestCase
 
     protected function provider(): StructuredDataProvider
     {
-        return app(\App\Services\Providers\ProviderRegistry::class)->get('structured_data');
+        return app(ProviderRegistry::class)->get('structured_data');
     }
 
     protected function page(array $jsonLd, string $extraHead = ''): string

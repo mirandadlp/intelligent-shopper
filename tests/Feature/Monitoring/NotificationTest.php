@@ -6,6 +6,7 @@ use App\Mail\AlertMail;
 use App\Models\AppNotification;
 use App\Models\PriceAlert;
 use App\Models\Product;
+use App\Models\PromotionalCode;
 use App\Models\User;
 use App\Services\Monitoring\AlertEvaluator;
 use App\Services\Notifications\NotificationDispatcher;
@@ -188,8 +189,8 @@ class NotificationTest extends TestCase
         $user = User::factory()->create();
         $offer = $this->makeOffer(100);
         $item = $this->makeItem($user, $offer->product, ['desired_purchase_date' => now()->addDays(2)->toDateString()]);
-        \App\Models\PromotionalCode::factory()->create(['retailer_id' => $offer->retailer_id, 'expires_at' => now()->addHours(20)]);
-        $old = \App\Models\PromotionalCode::factory()->create(['retailer_id' => $offer->retailer_id, 'expires_at' => now()->subDay()]);
+        PromotionalCode::factory()->create(['retailer_id' => $offer->retailer_id, 'expires_at' => now()->addHours(20)]);
+        $old = PromotionalCode::factory()->create(['retailer_id' => $offer->retailer_id, 'expires_at' => now()->subDay()]);
 
         $this->artisan('offers:check-expiring')->assertSuccessful();
         $this->assertSame('expired', $old->fresh()->verification_status);

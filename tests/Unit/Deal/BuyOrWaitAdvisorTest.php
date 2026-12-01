@@ -3,6 +3,7 @@
 namespace Tests\Unit\Deal;
 
 use App\Models\Product;
+use App\Models\PromotionalCode;
 use App\Models\SaleEvent;
 use App\Services\Deal\DealCalculator;
 use App\Services\Deal\UserContext;
@@ -115,7 +116,7 @@ class BuyOrWaitAdvisorTest extends TestCase
     public function test_explanation_mentions_expiring_code(): void
     {
         $offer = $this->makeOffer(100, [], [], $this->product);
-        \App\Models\PromotionalCode::factory()->create(['retailer_id' => $offer->retailer_id, 'code' => 'FRIDAY', 'discount_value' => 5,
+        PromotionalCode::factory()->create(['retailer_id' => $offer->retailer_id, 'code' => 'FRIDAY', 'discount_value' => 5,
             'expires_at' => now()->addDays(2)]);
         $r = $this->advise([], $this->stats(101));
         $this->assertSame('consider_purchasing', $r->code, 'expiring code makes waiting costly');

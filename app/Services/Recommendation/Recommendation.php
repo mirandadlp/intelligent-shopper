@@ -14,9 +14,7 @@ final class Recommendation
     ];
 
     /** @param array<int, string> $reasons */
-    public function __construct(public string $code, public array $reasons)
-    {
-    }
+    public function __construct(public string $code, public array $reasons) {}
 
     public function label(): string
     {

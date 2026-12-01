@@ -13,6 +13,5 @@ final class CashbackData
         public ?string $exclusions = null,
         public ?string $expiresAt = null,
         public ?string $sourceUrl = null,
-    ) {
-    }
+    ) {}
 }

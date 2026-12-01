@@ -4,8 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\CashbackOffer;
 use App\Models\DataProvider;
-use App\Models\PromotionalCode;
 use App\Models\Retailer;
+use App\Services\Deal\UserContext;
+use App\Services\Monitoring\WishlistItemEvaluator;
 use App\Services\Providers\ProviderRegistry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -57,8 +58,8 @@ class RetailerController extends Controller
         }
 
         // Re-evaluate the user's items so exclusions/preferences apply immediately
-        $evaluator = app(\App\Services\Monitoring\WishlistItemEvaluator::class);
-        $context = \App\Services\Deal\UserContext::forUser($user);
+        $evaluator = app(WishlistItemEvaluator::class);
+        $context = UserContext::forUser($user);
         $user->wishlistItems()->where('status', 'active')
             ->whereHas('product.offers', fn ($q) => $q->where('retailer_id', $retailer->id))
             ->get()->each(fn ($item) => $evaluator->evaluate($item, $context));

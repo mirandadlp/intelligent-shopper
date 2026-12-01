@@ -2,11 +2,11 @@
 
 namespace App\Services\Monitoring;
 
+use App\Models\CashbackOffer;
+use App\Models\CashbackProvider;
 use App\Models\MonitoringJob;
 use App\Models\Product;
 use App\Models\PromotionalCode;
-use App\Models\CashbackOffer;
-use App\Models\CashbackProvider;
 use App\Models\RetailerProduct;
 use App\Models\WishlistItem;
 use App\Services\Catalog\ProductMatcher;
@@ -19,6 +19,7 @@ use App\Services\Providers\Contracts\RetailerPricingProvider;
 use App\Services\Providers\Exceptions\ProviderException;
 use App\Services\Providers\Exceptions\RateLimitedException;
 use App\Services\Providers\ProviderRegistry;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -39,8 +40,7 @@ class ProductMonitor
         protected AlertEvaluator $alerts,
         protected PriceStatistics $statistics,
         protected DealIndicatorService $indicators,
-    ) {
-    }
+    ) {}
 
     public function run(Product $product, ?MonitoringJob $job = null): MonitoringJob
     {
@@ -180,7 +180,7 @@ class ProductMonitor
         return array_search($min, Product::FREQUENCIES, true) ?: 'daily';
     }
 
-    public function nextCheckAt(string $frequency, int $failures = 0): ?\Illuminate\Support\Carbon
+    public function nextCheckAt(string $frequency, int $failures = 0): ?Carbon
     {
         $minutes = Product::frequencyMinutes($frequency);
         if ($minutes === null) {

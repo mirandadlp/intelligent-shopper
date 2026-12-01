@@ -11,6 +11,5 @@ final class PriceObservationData
         public float $price,
         public string $currency,
         public ?string $availability = null,
-    ) {
-    }
+    ) {}
 }

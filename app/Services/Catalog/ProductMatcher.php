@@ -12,6 +12,7 @@ use App\Models\Product;
 class ProductMatcher
 {
     public const MATCH_THRESHOLD = 0.72;
+
     public const REVIEW_THRESHOLD = 0.5;
 
     public function match(Product $product, ?string $title, ?string $gtin = null, ?string $mpn = null, ?string $brand = null, string $condition = 'new', ?string $expectedCondition = 'new'): MatchResult

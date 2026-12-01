@@ -8,9 +8,7 @@ use Illuminate\Support\Carbon;
 /** Normalized, validated access to filter query parameters. */
 final class FilterInput
 {
-    public function __construct(public array $values)
-    {
-    }
+    public function __construct(public array $values) {}
 
     public static function from(array $input): self
     {

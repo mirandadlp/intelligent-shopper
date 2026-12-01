@@ -6,9 +6,7 @@ use App\Services\Providers\Contracts\DataProviderContract;
 
 abstract class AbstractProvider implements DataProviderContract
 {
-    public function __construct(protected array $config = [])
-    {
-    }
+    public function __construct(protected array $config = []) {}
 
     public function name(): string
     {

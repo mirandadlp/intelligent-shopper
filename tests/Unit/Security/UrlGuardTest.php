@@ -43,7 +43,7 @@ class UrlGuardTest extends TestCase
             'ipv4 mapped ipv6' => ['http://[::ffff:127.0.0.1]/'],
             'decimal ip' => ['http://2130706433/'],
             'hex ip' => ['http://0x7f.1/'],
-            'whitespace' => ["https://exa mple.com/"],
+            'whitespace' => ['https://exa mple.com/'],
             'empty' => [''],
             'malformed' => ['https:///nohost'],
         ];

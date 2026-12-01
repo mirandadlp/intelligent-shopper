@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AppNotification;
 use App\Models\Product;
 use App\Models\Retailer;
+use App\Services\Deal\UserContext;
 use App\Services\Monitoring\WishlistItemEvaluator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -66,7 +67,7 @@ class SettingsController extends Controller
         }
 
         $user->unsetRelation('preference');
-        $context = \App\Services\Deal\UserContext::forUser($user);
+        $context = UserContext::forUser($user);
         $user->wishlistItems()->where('status', 'active')->get()->each(fn ($item) => $evaluator->evaluate($item, $context));
 
         return back()->with('success', 'Shopping preferences saved.');

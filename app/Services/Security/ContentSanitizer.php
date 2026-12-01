@@ -2,8 +2,6 @@
 
 namespace App\Services\Security;
 
-use Illuminate\Support\Str;
-
 /** Sanitizes text and URLs imported from retailer pages and third-party APIs. */
 class ContentSanitizer
 {

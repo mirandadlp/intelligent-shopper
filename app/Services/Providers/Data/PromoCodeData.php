@@ -15,6 +15,5 @@ final class PromoCodeData
         public ?string $expiresAt = null,
         public ?string $sourceUrl = null,
         public bool $verified = false,
-    ) {
-    }
+    ) {}
 }

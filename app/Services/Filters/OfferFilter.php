@@ -19,9 +19,7 @@ class OfferFilter
         'price_drop' => 'Largest recent price drop',
     ];
 
-    public function __construct(protected WishlistFilter $wishlistFilter)
-    {
-    }
+    public function __construct(protected WishlistFilter $wishlistFilter) {}
 
     public function apply(Builder $q, FilterInput $f, User $user): Builder
     {

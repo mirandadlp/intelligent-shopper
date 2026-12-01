@@ -4,15 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreWishlistItemRequest;
 use App\Http\Requests\WishlistItemRequest;
+use App\Models\Brand;
 use App\Models\CashbackOffer;
 use App\Models\MonitoringJob;
 use App\Models\Product;
 use App\Models\PromotionalCode;
 use App\Models\Purchase;
 use App\Models\Retailer;
+use App\Models\RetailerOffer;
 use App\Models\SavedFilter;
 use App\Models\WishlistItem;
 use App\Services\Catalog\ProductImporter;
+use App\Services\Deal\DealCalculator;
 use App\Services\Deal\DealIndicatorService;
 use App\Services\Deal\OfferEvaluation;
 use App\Services\Deal\PriceStatistics;
@@ -21,16 +24,17 @@ use App\Services\Filters\FilterInput;
 use App\Services\Filters\WishlistFilter;
 use App\Services\Monitoring\AlertEvaluator;
 use App\Services\Monitoring\MonitoringScheduler;
+use App\Services\Monitoring\ProductMonitor;
 use App\Services\Monitoring\WishlistItemEvaluator;
 use App\Services\Providers\Contracts\ProductUrlLookupProvider;
 use App\Services\Providers\Exceptions\ProviderException;
 use App\Services\Providers\ProviderRegistry;
+use App\Services\Recommendation\Recommendation;
 use App\Services\Security\UnsafeUrlException;
 use App\Services\Security\UrlGuard;
 use App\Support\Present;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -41,8 +45,7 @@ class WishlistItemController extends Controller
         protected WishlistItemEvaluator $evaluator,
         protected MonitoringScheduler $scheduler,
         protected ProductImporter $importer,
-    ) {
-    }
+    ) {}
 
     public function index(Request $request, WishlistFilter $filter): Response
     {
@@ -148,13 +151,14 @@ class WishlistItemController extends Controller
         $product = $item->product;
 
         // Excluded retailers are still listed (greyed out) so users can re-include them
-        $excluded = app(\App\Services\Deal\DealCalculator::class)->evaluateItem($item, new UserContext(
+        $excluded = app(DealCalculator::class)->evaluateItem($item, new UserContext(
             $context->countryCode, $context->region, $context->currency, $context->taxRateOverride,
             $context->membershipRetailerIds, $context->firstTimeRetailerIds, [], $context->preferredRetailerIds,
         ), true)->filter(fn (OfferEvaluation $e) => in_array($e->offer->retailer_id, $context->excludedRetailerIds, true));
 
         $retailerIds = $product->offers()->pluck('retailer_id')->unique();
-        $range = (int) $request->integer('range', 90) ?: null;
+        $range = (int) $request->integer('range', 90);
+        $days = $range > 0 ? min($range, 3650) : null;
 
         return Inertia::render('Wishlist/Show', [
             'item' => Present::item($item),
@@ -166,8 +170,8 @@ class WishlistItemController extends Controller
             'indicator' => $analysis['indicator'],
             'recommendation' => $analysis['recommendation']->toArray(),
             'history' => [
-                'series' => $statistics->series($product, $range === 0 ? null : $range),
-                'retailers' => $statistics->series($product, $range === 0 ? null : $range, true),
+                'series' => $statistics->series($product, $days),
+                'retailers' => $statistics->series($product, $days, true),
                 'range' => $range,
             ],
             'codes' => PromotionalCode::usable()->with('retailer')->whereIn('retailer_id', $retailerIds)->orderBy('expires_at')->get()->map(fn ($c) => Present::code($c)),
@@ -325,7 +329,7 @@ class WishlistItemController extends Controller
         if (! $product) {
             return;
         }
-        $monitor = app(\App\Services\Monitoring\ProductMonitor::class);
+        $monitor = app(ProductMonitor::class);
         $frequency = $monitor->effectiveFrequency($product);
         $product->forceFill([
             'monitoring_frequency' => $frequency,
@@ -340,11 +344,11 @@ class WishlistItemController extends Controller
 
         return [
             'categories' => Present::categoryTree(),
-            'brands' => \App\Models\Brand::whereIn('id', Product::whereIn('id', $productIds)->pluck('brand_id'))->orderBy('name')->get(['id', 'name']),
-            'retailers' => Retailer::whereIn('id', \App\Models\RetailerOffer::whereIn('product_id', $productIds)->pluck('retailer_id'))->orderBy('name')->get(['id', 'name']),
-            'tags' => \App\Models\RetailerOffer::TAGS,
+            'brands' => Brand::whereIn('id', Product::whereIn('id', $productIds)->pluck('brand_id'))->orderBy('name')->get(['id', 'name']),
+            'retailers' => Retailer::whereIn('id', RetailerOffer::whereIn('product_id', $productIds)->pluck('retailer_id'))->orderBy('name')->get(['id', 'name']),
+            'tags' => RetailerOffer::TAGS,
             'indicators' => DealIndicatorService::LABELS,
-            'recommendations' => \App\Services\Recommendation\Recommendation::LABELS,
+            'recommendations' => Recommendation::LABELS,
         ];
     }
 }

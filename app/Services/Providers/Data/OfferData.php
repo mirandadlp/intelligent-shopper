@@ -25,6 +25,5 @@ final class OfferData
         public bool $isDemo = false,
         public bool $isOnline = true,
         public bool $isInStore = false,
-    ) {
-    }
+    ) {}
 }

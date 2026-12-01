@@ -33,8 +33,7 @@ final class OfferEvaluation
         public float $exchangeRate = 1.0,
         /** @var array<int, string> */
         public array $notes = [],
-    ) {
-    }
+    ) {}
 
     public function discountPct(): ?float
     {

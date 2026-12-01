@@ -10,6 +10,7 @@ use App\Services\Deal\OfferEvaluation;
 use App\Services\Deal\PriceStatistics;
 use App\Services\Deal\UserContext;
 use App\Services\Recommendation\BuyOrWaitAdvisor;
+use App\Services\Recommendation\Recommendation;
 use Illuminate\Support\Collection;
 
 /**
@@ -24,10 +25,9 @@ class WishlistItemEvaluator
         protected PriceStatistics $statistics,
         protected DealIndicatorService $indicators,
         protected BuyOrWaitAdvisor $advisor,
-    ) {
-    }
+    ) {}
 
-    /** @return array{evaluations: Collection<int, OfferEvaluation>, stats: array, indicator: array, recommendation: \App\Services\Recommendation\Recommendation} */
+    /** @return array{evaluations: Collection<int, OfferEvaluation>, stats: array, indicator: array, recommendation: Recommendation} */
     public function analyze(WishlistItem $item, ?UserContext $context = null): array
     {
         $item->loadMissing('product', 'user');

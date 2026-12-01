@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\PriceAlert;
 use App\Models\WishlistItem;
+use App\Services\Monitoring\WishlistItemEvaluator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -26,7 +27,7 @@ class PriceAlertController extends Controller
         ]);
         if ($data['type'] === 'target_price') {
             $item->forceFill(['target_price' => $data['threshold_price']])->save();
-            app(\App\Services\Monitoring\WishlistItemEvaluator::class)->evaluate($item);
+            app(WishlistItemEvaluator::class)->evaluate($item);
         }
 
         return back()->with('success', 'Price alert saved.');

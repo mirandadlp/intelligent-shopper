@@ -20,8 +20,7 @@ final class UserContext
         public array $excludedRetailerIds = [],
         /** @var array<int, int> */
         public array $preferredRetailerIds = [],
-    ) {
-    }
+    ) {}
 
     public static function forUser(User $user): self
     {

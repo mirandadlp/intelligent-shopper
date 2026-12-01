@@ -52,9 +52,7 @@ function deleteCollection(c) {
 
 <template>
     <Head title="My Wishlist" />
-    <PageHeader title="My Wishlist" :subtitle="`${counts.active} products monitored · ${counts.paused} paused · ${counts.purchased} purchased`">
-        <Link :href="route('wishlist.create')" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i> Add Product</Link>
-    </PageHeader>
+    <PageHeader title="My Wishlist" :subtitle="`${counts.active} products monitored · ${counts.paused} paused · ${counts.purchased} purchased`" />
 
     <!-- Collections -->
     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
@@ -88,7 +86,7 @@ function deleteCollection(c) {
                 <button class="nav-link text-capitalize" :class="{ active: (filters.status || 'active') === s }" @click="go({ status: s, page: null })">{{ s }}</button>
             </li>
         </ul>
-        <form class="flex-grow-1" style="min-width: 200px" @submit.prevent="go({ q: search || null, page: null })">
+        <form class="flex-grow-1" style="min-width: 160px; flex-basis: 160px" @submit.prevent="go({ q: search || null, page: null })">
             <label class="visually-hidden" for="wl-search">Search wishlist</label>
             <input id="wl-search" v-model="search" class="form-control rounded-pill" placeholder="Search name, brand, model or SKU" />
         </form>

@@ -22,9 +22,7 @@ use Illuminate\Support\Str;
  */
 class LookupController extends Controller
 {
-    public function __construct(protected ProviderRegistry $registry)
-    {
-    }
+    public function __construct(protected ProviderRegistry $registry) {}
 
     public function search(Request $request): JsonResponse
     {

@@ -16,9 +16,7 @@ use Illuminate\Support\Collection;
  */
 class BuyOrWaitAdvisor
 {
-    public function __construct(protected DealIndicatorService $indicators)
-    {
-    }
+    public function __construct(protected DealIndicatorService $indicators) {}
 
     /**
      * @param  Collection<int, OfferEvaluation>  $evaluations  sorted best first

@@ -14,9 +14,7 @@ class AlertMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public function __construct(public User $user, public Collection $notifications, public bool $isDigest = false)
-    {
-    }
+    public function __construct(public User $user, public Collection $notifications, public bool $isDigest = false) {}
 
     public function envelope(): Envelope
     {

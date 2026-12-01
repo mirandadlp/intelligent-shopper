@@ -10,8 +10,7 @@ final class EligibilityResult
         public float $amount = 0.0,
         public array $reasons = [],
         public array $notes = [],
-    ) {
-    }
+    ) {}
 
     public static function no(string ...$reasons): self
     {

@@ -3,6 +3,7 @@
 namespace App\Services\Filters;
 
 use App\Models\Category;
+use App\Models\RetailerOffer;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -139,7 +140,7 @@ class WishlistFilter
         if ($excluded = $user->excludedRetailerIds()) {
             $c[] = fn ($o) => $o->whereNotIn('retailer_offers.retailer_id', $excluded);
         }
-        if ($tags = array_intersect($f->list('offer_tags'), \App\Models\RetailerOffer::TAGS)) {
+        if ($tags = array_intersect($f->list('offer_tags'), RetailerOffer::TAGS)) {
             $c[] = function ($o) use ($tags) {
                 $o->where(function ($w) use ($tags) {
                     foreach ($tags as $tag) {

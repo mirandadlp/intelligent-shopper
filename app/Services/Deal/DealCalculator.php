@@ -26,8 +26,7 @@ class DealCalculator
         protected CashbackEligibility $cashbackEligibility,
         protected TaxEstimator $taxEstimator,
         protected CurrencyConverter $currency,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  Collection<int, PromotionalCode>|null  $codes  Candidate codes (defaults to usable codes for the retailer)

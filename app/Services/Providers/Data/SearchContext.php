@@ -9,6 +9,5 @@ final class SearchContext
         public string $currency = 'USD',
         public int $limit = 12,
         public ?string $postalCode = null,
-    ) {
-    }
+    ) {}
 }

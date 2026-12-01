@@ -12,9 +12,7 @@ use App\Services\Notifications\NotificationDispatcher;
  */
 class AlertEvaluator
 {
-    public function __construct(protected NotificationDispatcher $dispatcher)
-    {
-    }
+    public function __construct(protected NotificationDispatcher $dispatcher) {}
 
     /**
      * @param  array{best_checkout_price: ?float, has_promo_code: bool, availability: ?string, offer_ids: array<int,int>}  $before

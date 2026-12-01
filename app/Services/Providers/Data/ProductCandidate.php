@@ -28,8 +28,7 @@ final class ProductCandidate
         /** @var array<int, array{size?: ?string, color?: ?string, sku?: ?string, gtin?: ?string, price?: ?float, availability?: ?string}> */
         public array $variants = [],
         public bool $isDemo = false,
-    ) {
-    }
+    ) {}
 
     public function toArray(): array
     {

@@ -1,5 +1,11 @@
 <?php
 
+use App\Services\Providers\DataForSeo\DataForSeoProvider;
+use App\Services\Providers\Demo\DemoProvider;
+use App\Services\Providers\Ebay\EbayBrowseProvider;
+use App\Services\Providers\SerpApi\SerpApiShoppingProvider;
+use App\Services\Providers\StructuredData\StructuredDataProvider;
+
 /*
 | External data provider registry. Each provider implements one or more contracts in
 | App\Services\Providers\Contracts. Credentials are read from environment variables only.
@@ -14,7 +20,7 @@ return [
 
     'providers' => [
         'structured_data' => [
-            'class' => App\Services\Providers\StructuredData\StructuredDataProvider::class,
+            'class' => StructuredDataProvider::class,
             'name' => 'Structured product data (schema.org / OpenGraph)',
             'enabled' => env('STRUCTURED_DATA_ENABLED', true),
             'requests_per_minute' => 20,
@@ -23,7 +29,7 @@ return [
             'priority' => 20,
         ],
         'ebay' => [
-            'class' => App\Services\Providers\Ebay\EbayBrowseProvider::class,
+            'class' => EbayBrowseProvider::class,
             'name' => 'eBay Browse API',
             'enabled' => env('EBAY_ENABLED', false),
             'client_id' => env('EBAY_CLIENT_ID'),
@@ -36,7 +42,7 @@ return [
             'priority' => 30,
         ],
         'serpapi' => [
-            'class' => App\Services\Providers\SerpApi\SerpApiShoppingProvider::class,
+            'class' => SerpApiShoppingProvider::class,
             'name' => 'SerpAPI — Google Shopping',
             'enabled' => env('SERPAPI_ENABLED', false),
             'api_key' => env('SERPAPI_KEY'),
@@ -47,7 +53,7 @@ return [
             'priority' => 40,
         ],
         'dataforseo' => [
-            'class' => App\Services\Providers\DataForSeo\DataForSeoProvider::class,
+            'class' => DataForSeoProvider::class,
             'name' => 'DataForSEO Merchant API',
             'enabled' => env('DATAFORSEO_ENABLED', false),
             'login' => env('DATAFORSEO_LOGIN'),
@@ -58,7 +64,7 @@ return [
             'priority' => 50,
         ],
         'demo' => [
-            'class' => App\Services\Providers\Demo\DemoProvider::class,
+            'class' => DemoProvider::class,
             'name' => 'Demonstration data (not real prices)',
             'enabled' => env('DEMO_DATA_ENABLED', true),
             'requests_per_minute' => 600,

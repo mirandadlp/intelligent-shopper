@@ -81,9 +81,9 @@ function remove() {
             <DemoBadge :show="p.is_demo" />
         </div>
 
-        <div class="mt-auto pt-2 d-flex justify-content-between align-items-center iw-meta" style="border-top: 1px solid var(--iw-border)">
-            <span><i class="bi bi-clock me-1"></i>Checked {{ relative(p.last_checked_at) }}</span>
-            <StatusChip kind="recommendation" :value="item.recommendation" />
+        <div class="mt-auto pt-3 d-flex flex-column gap-2 iw-meta" style="border-top: 1px solid var(--iw-border)">
+            <div><StatusChip kind="recommendation" :value="item.recommendation" /></div>
+            <span class="text-subtle"><i class="bi bi-clock me-1"></i>Checked {{ relative(p.last_checked_at) }}</span>
         </div>
     </article>
 </template>

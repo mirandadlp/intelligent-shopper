@@ -17,9 +17,7 @@ use InvalidArgumentException;
  */
 class OfferRecorder
 {
-    public function __construct(protected CurrencyConverter $currency)
-    {
-    }
+    public function __construct(protected CurrencyConverter $currency) {}
 
     /** @return array{offer: RetailerOffer, is_new: bool, previous_price: ?float, previous_availability: ?string, price_changed: bool, observation_recorded: bool} */
     public function record(RetailerProduct $listing, OfferData $data): array

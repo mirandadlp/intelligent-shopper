@@ -9,9 +9,7 @@ use Throwable;
 /** Minimal robots.txt evaluator (User-agent groups, Allow/Disallow with longest-match precedence). */
 class RobotsTxt
 {
-    public function __construct(protected UrlGuard $guard)
-    {
-    }
+    public function __construct(protected UrlGuard $guard) {}
 
     public function allows(string $url): bool
     {

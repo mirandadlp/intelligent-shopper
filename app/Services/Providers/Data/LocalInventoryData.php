@@ -10,6 +10,5 @@ final class LocalInventoryData
         public ?float $price = null,
         public ?float $distanceKm = null,
         public bool $pickupAvailable = false,
-    ) {
-    }
+    ) {}
 }

@@ -5,7 +5,6 @@ namespace Tests\Feature\Wishlist;
 use App\Models\AppNotification;
 use App\Models\Product;
 use App\Models\User;
-use App\Models\WishlistItem;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\BuildsCatalog;
 use Tests\TestCase;

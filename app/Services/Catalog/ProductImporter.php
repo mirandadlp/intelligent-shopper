@@ -22,9 +22,7 @@ use Illuminate\Support\Str;
  */
 class ProductImporter
 {
-    public function __construct(protected OfferRecorder $recorder, protected ProductMatcher $matcher)
-    {
-    }
+    public function __construct(protected OfferRecorder $recorder, protected ProductMatcher $matcher) {}
 
     /** Create/reuse the canonical product for a provider candidate and attach its listing + current offer. */
     public function importCandidate(ProductCandidate $c, ?int $categoryId = null): Product

@@ -12,9 +12,7 @@ use Illuminate\Support\Facades\Http;
  */
 class SafeHttpClient
 {
-    public function __construct(protected UrlGuard $guard, protected RobotsTxt $robots)
-    {
-    }
+    public function __construct(protected UrlGuard $guard, protected RobotsTxt $robots) {}
 
     /**
      * @throws UnsafeUrlException

@@ -4,6 +4,7 @@ namespace Tests\Feature\Providers;
 
 use App\Models\DataProvider;
 use App\Models\ProviderLog;
+use App\Services\Providers\Contracts\ProductDiscoveryProvider;
 use App\Services\Providers\Exceptions\ProviderException;
 use App\Services\Providers\Exceptions\RateLimitedException;
 use App\Services\Providers\ProviderRegistry;
@@ -90,7 +91,7 @@ class ProviderRegistryTest extends TestCase
         $this->assertSame('disabled', DataProvider::where('key', 'serpapi')->value('status'));
         $this->assertSame('demo', DataProvider::where('key', 'demo')->value('status'));
 
-        $keys = fn () => array_map(fn ($p) => $p->key(), $registry->implementing(\App\Services\Providers\Contracts\ProductDiscoveryProvider::class));
+        $keys = fn () => array_map(fn ($p) => $p->key(), $registry->implementing(ProductDiscoveryProvider::class));
         $this->assertContains('demo', $keys());
         $this->assertNotContains('ebay', $keys());
 
