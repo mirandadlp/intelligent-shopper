@@ -12,11 +12,12 @@ class ContentSanitizer
         if ($value === null) {
             return null;
         }
+        $value = preg_replace('#<(script|style)\b[^>]*>.*?</\1>#is', ' ', $value);
         $value = html_entity_decode(strip_tags($value), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $value = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $value);
         $value = trim(preg_replace('/\s+/u', ' ', $value));
 
-        return $value === '' ? null : Str::limit($value, $limit, '…');
+        return $value === '' ? null : (mb_strlen($value) > $limit ? mb_substr($value, 0, $limit - 1).'…' : $value);
     }
 
     public static function url(?string $value): ?string

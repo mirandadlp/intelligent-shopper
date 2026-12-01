@@ -59,33 +59,29 @@ class StructuredDataParser
         return null;
     }
 
-    protected function findProductNode(array $node): ?array
+    protected function findProductNode(array $node, int $depth = 0): ?array
     {
+        if ($depth > 8) {
+            return null;
+        }
+        if (array_is_list($node)) {
+            foreach ($node as $child) {
+                if (is_array($child) && ($found = $this->findProductNode($child, $depth + 1))) {
+                    return $found;
+                }
+            }
+
+            return null;
+        }
+
         $type = $node['@type'] ?? null;
         $types = is_array($type) ? $type : [$type];
         if (array_intersect(['Product', 'ProductGroup', 'IndividualProduct', 'ProductModel'], $types)) {
             return $node;
         }
-        foreach (['@graph', 'mainEntity', 'itemListElement'] as $key) {
-            if (isset($node[$key]) && is_array($node[$key])) {
-                $found = $this->findProductNode(array_is_list($node[$key]) ? ['@graph' => $node[$key]] : $node[$key]);
-                if ($found) {
-                    return $found;
-                }
-            }
-        }
-        if (array_is_list($node)) {
-            foreach ($node as $child) {
-                if (is_array($child) && ($found = $this->findProductNode($child))) {
-                    return $found;
-                }
-            }
-        }
-        if (isset($node['@graph']) && is_array($node['@graph'])) {
-            foreach ($node['@graph'] as $child) {
-                if (is_array($child) && ($found = $this->findProductNode($child))) {
-                    return $found;
-                }
+        foreach (['@graph', 'mainEntity', 'itemListElement', 'item'] as $key) {
+            if (isset($node[$key]) && is_array($node[$key]) && ($found = $this->findProductNode($node[$key], $depth + 1))) {
+                return $found;
             }
         }
 

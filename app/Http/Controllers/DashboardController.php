@@ -42,11 +42,28 @@ class DashboardController extends Controller
             ->map(fn ($g, $name) => ['name' => $name, 'value' => round($g->sum(fn ($i) => (float) $i->best_checkout_price), 2), 'count' => $g->count()])
             ->sortByDesc('value')->values();
 
-        // 30-day trend of the total lowest price across the wishlist (only days with observations)
-        $trend = PriceHistory::whereIn('product_id', $productIds)->where('observed_at', '>=', now()->subDays(30))
+        // 30-day trend of the wishlist total: for each day, each product contributes its most recent daily
+        // lowest price (carried forward). Days before every product has an observation are omitted so the
+        // total is never distorted by products entering the series.
+        $daily = PriceHistory::whereIn('product_id', $productIds)->where('observed_at', '>=', now()->subDays(60))
+            ->whereNotIn('availability', ['out_of_stock'])
             ->selectRaw('DATE(observed_at) as day, product_id, MIN(price) as price')->groupBy('day', 'product_id')->get()
-            ->groupBy('day')->map(fn ($g, $day) => ['date' => $day, 'value' => round($g->sum('price'), 2), 'products' => $g->count()])
-            ->sortKeys()->values();
+            ->groupBy('product_id')->map(fn ($rows) => $rows->pluck('price', 'day')->map(fn ($p) => (float) $p)->sortKeys());
+        $trend = collect();
+        if ($daily->isNotEmpty()) {
+            $last = [];
+            for ($d = now()->subDays(60)->startOfDay(); $d->lte(now()); $d->addDay()) {
+                $key = $d->toDateString();
+                foreach ($daily as $pid => $series) {
+                    if (isset($series[$key])) {
+                        $last[$pid] = $series[$key];
+                    }
+                }
+                if ($d->gte(now()->subDays(30)->startOfDay()) && count($last) === $daily->count()) {
+                    $trend->push(['date' => $key, 'value' => round(array_sum($last), 2), 'products' => count($last)]);
+                }
+            }
+        }
 
         return Inertia::render('Dashboard', [
             'stats' => [

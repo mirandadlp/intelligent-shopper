@@ -96,6 +96,6 @@ class Product extends Model
 
     public static function frequencyMinutes(string $frequency): ?int
     {
-        return self::FREQUENCIES[$frequency] ?? 1440;
+        return array_key_exists($frequency, self::FREQUENCIES) ? self::FREQUENCIES[$frequency] : 1440;
     }
 }

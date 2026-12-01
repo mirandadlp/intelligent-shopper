@@ -1,22 +1,26 @@
 <script setup>
-import ApplicationLogo from '@/Components/ApplicationLogo.vue';
 import { Link } from '@inertiajs/vue3';
+import { onMounted } from 'vue';
+
+defineProps({ title: String, subtitle: String });
+onMounted(() => {
+    const saved = localStorage.getItem('iw-theme') || 'dark';
+    document.documentElement.setAttribute('data-bs-theme', saved === 'light' ? 'light' : 'dark');
+});
 </script>
 
 <template>
-    <div
-        class="flex min-h-screen flex-col items-center bg-gray-100 pt-6 sm:justify-center sm:pt-0"
-    >
-        <div>
-            <Link href="/">
-                <ApplicationLogo class="h-20 w-20 fill-current text-gray-500" />
+    <div class="min-vh-100 d-flex align-items-center justify-content-center p-3">
+        <div class="w-100" style="max-width: 440px">
+            <Link href="/" class="d-flex align-items-center gap-2 mb-4 text-decoration-none justify-content-center">
+                <span class="iw-icon-circle" style="width: 44px; height: 44px"><i class="bi bi-heart-pulse"></i></span>
+                <span class="fs-5 fw-semibold" style="color: var(--iw-text)">Intelligent Wishlist</span>
             </Link>
-        </div>
-
-        <div
-            class="mt-6 w-full overflow-hidden bg-white px-6 py-4 shadow-md sm:max-w-md sm:rounded-lg"
-        >
-            <slot />
+            <div class="iw-card p-4 p-md-5">
+                <h1 v-if="title" class="h3 mb-1">{{ title }}</h1>
+                <p v-if="subtitle" class="text-muted mb-4">{{ subtitle }}</p>
+                <slot />
+            </div>
         </div>
     </div>
 </template>
